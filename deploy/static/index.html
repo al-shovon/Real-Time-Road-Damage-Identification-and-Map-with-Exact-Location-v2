@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Road Damage Mapper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>Road Damage Mapper</h1>
+    </div>
+    <div class="status-pill" id="statusPill">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Idle</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="scan-panel">
+
+      <div class="viewport" id="viewport">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+
+        <div class="hud-corner tl" aria-hidden="true"></div>
+        <div class="hud-corner tr" aria-hidden="true"></div>
+        <div class="hud-corner bl" aria-hidden="true"></div>
+        <div class="hud-corner br" aria-hidden="true"></div>
+        <div class="scan-line" id="scanLine" aria-hidden="true"></div>
+
+        <div class="hud-readout pos-tl" id="gpsReadout">
+          <span class="label">POS</span>
+          <span class="value" id="gpsValue">—, —</span>
+        </div>
+        <div class="hud-readout pos-tr" id="detReadout">
+          <span class="label">DAMAGE LOG</span>
+          <span class="value" id="detCount">0</span>
+        </div>
+        <div class="hud-readout pos-bl" id="timeReadout">
+          <span class="label">SESSION</span>
+          <span class="value" id="timeValue">00:00</span>
+        </div>
+
+        <div class="placeholder" id="placeholder">
+          <p>Press start scan to begin.<br>You'll be asked to allow camera and location access.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn btn-primary">
+          <span class="rec-dot" aria-hidden="true"></span> Start scan
+        </button>
+        <button id="stopBtn" class="btn btn-stop" disabled>Stop scan</button>
+      </div>
+      <p class="hint" id="hintText" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="report-panel" id="reportPanel" hidden>
+      <div class="report-header">
+        <h2>Session report</h2>
+        <div class="summary-chips" id="summaryChips"></div>
+      </div>
+      <div id="map"></div>
+      <div class="download-row">
+        <button id="downloadMapBtn" class="btn btn-secondary">Download map (PNG)</button>
+        <button id="downloadDataBtn" class="btn btn-ghost">Download data (GeoJSON)</button>
+        <button id="resetBtn" class="btn btn-ghost">Start a new session</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Runs in your browser plus a local detection API. Frames are sent to <code>localhost</code> for analysis and nowhere else.</p>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image-more/3.10.0/dom-to-image-more.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

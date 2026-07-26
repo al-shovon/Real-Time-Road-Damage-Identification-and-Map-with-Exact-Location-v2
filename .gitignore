@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# OS cruft
+.DS_Store
+
+# NOTE: deliberately NOT ignoring *.pt here -- backend/model/best.pt and
+# deploy/model/best.pt are your trained weights and need to be committed
+# for Render/any deployment to actually have your model.
